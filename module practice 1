@@ -1,0 +1,36 @@
+'''
+Class Exercise - 1
+1. Create a python module that contains a function that outputs to a file:
+a) Your name.
+b) Your age.
+Verify that the module is running directly.
+2. Create another program that:
+a) Imports the created module.
+b) Runs the created function.
+Verify that the main function is being imported.
+'''
+from os import write
+
+
+def info():
+    name = "Aaron"
+    age = 25
+    #name & age in  a function
+
+    with open("info.txt", "w") as file:
+        file.write(f"name: {name}\n" )
+        file.write(f"age: {age}\n")
+        print("function complete, info text has been created")
+#creates the next file
+
+if __name__ == "__main__":
+    print("running my myimport")
+    info()
+else:
+    print("--- STATUS: my_module has been imported ---")
+
+
+
+
+
+
