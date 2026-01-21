@@ -1,0 +1,3 @@
+import myimport
+print("starting program B ")
+myimport.info()
