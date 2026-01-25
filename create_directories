@@ -1,0 +1,17 @@
+import os
+
+def create_directories():
+    base_path = os.path.dirname(os.path.abspath(__file__))
+
+    new_directory_path = os.path.join(base_path, 'dir1', 'dir2')
+
+    try:
+        os.makedirs(new_directory_path, exist_ok=True)
+        print('Directories created successfully at:', new_directory_path)
+    except Exception as error:
+        print('Error creating directories:', error)
+
+    return f"Attempted to create directories at: {new_directory_path}"
+
+results = create_directories()
+print(results)
