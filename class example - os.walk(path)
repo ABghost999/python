@@ -1,0 +1,12 @@
+# CMD inside Python:
+def cmd_inside_python():
+    file_to_search = input('File > ')  # pass.txt
+    start_path = input('Path > ')  # C:/Users/danc/Desktop
+
+    for path, dirs, files in os.walk(start_path):
+        # path = curret path
+        # dirs = list of directories in the current path
+        # files = list of files in the current path
+        if file_to_search in files:
+            print(f"In path {path} there is a file named {file_to_search}")
+            print(path, files)
