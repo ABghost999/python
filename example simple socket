@@ -1,0 +1,30 @@
+import socket
+
+
+def send_receive():
+    # 1
+    host = "192.168.40.100"  # IP address of the server (str)
+    port = 9333  # Port number of the server (int)
+    # 2
+    client_socket = socket.socket()  # Create a socket using IPv4 & TCP
+    # 3
+    try:
+        client_socket.connect((host, port))  # Connect to the server
+    except Exception as error1:
+        print(error1)
+    # 4
+    while True:  # infinite loop to send/receive data
+        user_input = input('Enter something (type "q" to quit): ')  # Get user input
+        if user_input.lower() == 'q':
+            break
+        else:
+            client_socket.send(user_input.encode())  # Send data to the server (bytes)
+            print('Data sent to server. waiting for response...\n> ')
+            output = client_socket.recv(2048).decode()  # Receive data from the server (bytes)
+            print('Server response:', output)  # Print the received data
+    # 5
+    print('Closing connection...')
+    client_socket.close()  # Close the socket connection
+
+
+# send_receive()
